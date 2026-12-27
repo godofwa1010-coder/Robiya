@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ef">
+<title>Robiya uchun ♡</title>
+<style>
+:root{--pink:#f7a9c4;--deep:#b83f70;--cream:#fff8fb;--ink:#63394b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(160deg,#fff8fb,#ffe5ef 55%,#fff1f6);overflow-x:hidden}
+main{width:min(900px,92%);margin:auto}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;padding:70px 15px}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#e98bad;font-size:clamp(70px,15vw,150px);opacity:.25}
+.hero:before{top:8%;left:5%;transform:rotate(-20deg)}.hero:after{bottom:8%;right:6%;transform:rotate(20deg)}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#b45c7e}
+h1{font-size:clamp(55px,12vw,100px);font-weight:normal;margin:12px 0;color:var(--deep)}
+.subtitle{font-size:clamp(18px,4vw,23px);line-height:1.6;max-width:540px;margin:0 auto 28px}
+button,.button{border:0;background:var(--deep);color:white;padding:14px 24px;border-radius:999px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 8px 22px #b83f7030}
+section{padding:65px 0;text-align:center}
+h2{font-size:clamp(30px,6vw,43px);font-weight:normal;color:var(--deep);margin:0 0 14px}
+.intro{font:15px Arial,sans-serif;color:#946579;margin-bottom:28px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photo{min-height:190px;border:2px dashed #e6a0ba;border-radius:18px;background:#fff9fc;display:grid;place-items:center;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;min-height:190px;object-fit:cover;position:absolute;inset:0}
+.photo label{z-index:1;padding:20px;color:#a65b79;cursor:pointer;font:14px Arial,sans-serif}
+.photo input{display:none}
+.letter{background:#fffafc;border:1px solid #f4c5d6;border-radius:24px;padding:clamp(24px,6vw,48px);text-align:left;box-shadow:0 14px 40px #9d45651a;line-height:1.9;font-size:18px}
+.letter p{margin:0 0 16px}.sign{color:var(--deep);text-align:right;font-style:italic}
+.note{font:12px Arial,sans-serif;color:#a17a8a;margin-top:14px}
+footer{text-align:center;padding:35px 10px 55px;color:#a65b79}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:floatUp linear forwards;z-index:5;color:#e879a3}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}.photo{min-height:220px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Mehr bilan yaratilgan kichik sahifa</div>
+      <h1>Robiya ♡</h1>
+      <p class="subtitle">Bu sahifa aynan sen uchun yaratildi.<br>Har bir burchagi senga qanchalik qadrli ekaningni eslatib tursin.</p>
+      <a class="button" href="#letter">Maktubni ochish ♡</a>
+    </div>
+  </header>
+
+  <section id="memories">
+    <h2>Go‘zal xotiralarimiz 🌷</h2>
+    <p class="intro">Bu yerga eslab qolishni istagan suratlaringni joylashtir.</p>
+    <div class="gallery">
+      <div class="photo"><label>＋ 1-suratni qo‘shish<input type="file" accept="image/*"></label></div>
+      <div class="photo"><label>＋ 2-suratni qo‘shish<input type="file" accept="image/*"></label></div>
+      <div class="photo"><label>＋ 3-suratni qo‘shish<input type="file" accept="image/*"></label></div>
+      <div class="photo"><label>＋ 4-suratni qo‘shish<input type="file" accept="image/*"></label></div>
+    </div>
+    <p class="note">Tanlangan suratlar hozircha faqat shu brauzerda ko‘rinadi. Saytni internetga joylashda suratlarni ham sayt fayllariga qo‘shish kerak bo‘ladi.</p>
+  </section>
+
+  <section id="letter">
+    <h2>Kichik maktub 💌</h2>
+    <p class="intro">Istalgan payt qayta o‘qishing mumkin bo‘lgan samimiy so‘zlar.</p>
+    <article class="letter">
+      <p>Aziz Robiya,</p>
+      <p>Men bu kichik sahifani aynan sen uchun yaratdim. Bu yerda shunchaki chiroyli bezaklar emas, balki mehr, yoqimli xotiralar va senga aytmoqchi bo‘lgan samimiy so‘zlar bor.</p>
+      <p>Tabassuming, yaxshi kayfiyating va oddiy kunlarni ham chiroyli qiladigan lahzalar uchun rahmat. Doimo kulib yurishingni, orzu qilishingni va baxtli bo‘lishingni tilayman.</p>
+      <p>Sen eng go‘zal va ezgu tilaklarga loyiqsan. ❤️</p>
+      <p class="sign">Mehr bilan ♡</p>
+    </article>
+  </section>
+  <footer>Robiya uchun alohida mehr bilan tayyorlandi ♡</footer>
+</main>
+<script>
+document.querySelectorAll('.photo input').forEach(input=>{
+  input.addEventListener('change',()=>{
+    const file=input.files && input.files[0]; if(!file) return;
+    const box=input.closest('.photo');
+    let img=box.querySelector('img'); if(!img){img=document.createElement('img');box.appendChild(img);}
+    img.src=URL.createObjectURL(file);
+    box.querySelector('label').textContent='Surat qo‘shildi ✓';
+  });
+});
+function heart(){
+ const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✿'][Math.floor(Math.random()*3)];
+ h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*20)+'px';h.style.animationDuration=(5+Math.random()*4)+'s';
+ document.body.appendChild(h);setTimeout(()=>h.remove(),9500);
+}
+setInterval(heart,850);
+</script>
+</body>
+</html>
